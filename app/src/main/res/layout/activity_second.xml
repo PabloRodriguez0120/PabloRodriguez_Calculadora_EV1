@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#949494"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tv_Num1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:hint="0.0"
+        android:textAlignment="textEnd"
+        android:textColor="@color/white"
+        android:textSize="48sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btn_dividir"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="/"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_multiplicar" />
+
+    <TextView
+        android:id="@+id/tv_Num2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:hint="0.0"
+        android:textAlignment="textEnd"
+        android:textColor="@color/white"
+        android:textSize="48dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_Num1" />
+
+    <Button
+        android:id="@+id/btn_igual"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/verde"
+        android:text="="
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_coma"
+        app:layout_constraintEnd_toStartOf="@+id/btn_dividir"
+        app:toggleCheckedStateOnClick="false" />
+
+    <Button
+        android:id="@+id/btn_borrar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="68dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/azulboton"
+        android:text="C"
+        android:textColorLink="#FFFFFE"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_Num2" />
+
+    <Button
+        android:id="@+id/btn_coma"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="."
+        app:layout_constraintEnd_toStartOf="@+id/btn_igual"
+        app:layout_constraintTop_toBottomOf="@+id/btn_num3" />
+
+    <Button
+        android:id="@+id/btn_num0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="0"
+        app:layout_constraintEnd_toStartOf="@+id/btn_coma"
+        app:layout_constraintTop_toBottomOf="@+id/btn_num1" />
+
+    <Button
+        android:id="@+id/btn_calcNormal"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="12dp"
+        android:backgroundTint="@color/azulboton"
+        android:text="Calc. Normal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_raiz" />
+
+    <Button
+        android:id="@+id/btn_sumar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="+"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_borrar" />
+
+    <Button
+        android:id="@+id/btn_num4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="4"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_num5"
+        app:layout_constraintEnd_toStartOf="@+id/btn_num5" />
+
+    <Button
+        android:id="@+id/btn_num5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="5"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_num6"
+        app:layout_constraintEnd_toStartOf="@+id/btn_num6" />
+
+    <Button
+        android:id="@+id/btn_num9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="9"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_sumar"
+        app:layout_constraintEnd_toStartOf="@+id/btn_sumar" />
+
+    <Button
+        android:id="@+id/btn_restar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="-"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_sumar" />
+
+    <Button
+        android:id="@+id/btn_num6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="6"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_restar"
+        app:layout_constraintEnd_toStartOf="@+id/btn_restar" />
+
+    <Button
+        android:id="@+id/btn_multiplicar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="X"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_restar" />
+
+    <Button
+        android:id="@+id/btn_num8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="8"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_num9"
+        app:layout_constraintEnd_toStartOf="@+id/btn_num9" />
+
+    <Button
+        android:id="@+id/btn_num3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="3"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_multiplicar"
+        app:layout_constraintEnd_toStartOf="@+id/btn_multiplicar" />
+
+    <Button
+        android:id="@+id/btn_num2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="2"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_num3"
+        app:layout_constraintEnd_toStartOf="@+id/btn_num3" />
+
+    <Button
+        android:id="@+id/btn_num1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="1"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_num2"
+        app:layout_constraintEnd_toStartOf="@+id/btn_num2" />
+
+    <Button
+        android:id="@+id/btn_seno"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="sin"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_dividir" />
+
+    <Button
+        android:id="@+id/btn_num7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="pulsarNumero"
+        android:text="7"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_num8"
+        app:layout_constraintEnd_toStartOf="@+id/btn_num8" />
+
+    <Button
+        android:id="@+id/btn_coseno"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="cos"
+        app:layout_constraintEnd_toStartOf="@+id/btn_porcentaje"
+        app:layout_constraintTop_toBottomOf="@+id/btn_num0" />
+
+    <Button
+        android:id="@+id/btn_raiz"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="√"
+        app:layout_constraintEnd_toStartOf="@+id/btn_seno"
+        app:layout_constraintTop_toBottomOf="@+id/btn_igual" />
+
+    <Button
+        android:id="@+id/btn_porcentaje"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="%"
+        app:layout_constraintEnd_toStartOf="@+id/btn_raiz"
+        app:layout_constraintTop_toBottomOf="@+id/btn_coma" />
+
+    <Button
+        android:id="@+id/btn_tangente"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/azulboton"
+        android:onClick="cambioTextView"
+        android:text="tan"
+        app:layout_constraintEnd_toStartOf="@+id/btn_científica"
+        app:layout_constraintTop_toBottomOf="@+id/btn_coseno" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
